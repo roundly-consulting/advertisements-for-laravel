@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Support\Facades\Event;
 use RoundlyConsulting\Advertisements\Actions\RecordAdvertisementEvent;
 use RoundlyConsulting\Advertisements\Enums\AdvertisementEventType;
@@ -42,4 +43,26 @@ it('announces the record only after the row and the counter are written', functi
     app(RecordAdvertisementEvent::class)->execute($ad, AdvertisementEventType::Impression);
 
     expect($seen)->toBe([true, 1]);
+});
+
+it('reports a failing listener instead of failing a record that is already stored', function (): void {
+    $ad = Advertisement::factory()->published()->create();
+    $reported = [];
+    app(ExceptionHandler::class)
+        ->reportable(function (RuntimeException $exception) use (&$reported): bool {
+            $reported[] = $exception->getMessage();
+
+            return false;
+        });
+
+    Event::listen(ImpressionRecorded::class, function (): void {
+        throw new RuntimeException('listener failed');
+    });
+
+    $event = app(RecordAdvertisementEvent::class)->execute($ad, AdvertisementEventType::Impression);
+
+    expect($event->exists)->toBeTrue()
+        ->and(AdvertisementEvent::query()->count())->toBe(1)
+        ->and(Advertisement::query()->whereKey($ad->id)->value('impressions_count'))->toBe(1)
+        ->and($reported)->toBe(['listener failed']);
 });

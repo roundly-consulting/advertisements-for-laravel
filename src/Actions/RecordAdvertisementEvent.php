@@ -18,6 +18,7 @@ use RoundlyConsulting\Advertisements\Support\PlacementResolver;
 use RoundlyConsulting\Advertisements\Support\ViewerLocationResolver;
 use RoundlyConsulting\Geolocation\DataTransferObjects\Location;
 use RoundlyConsulting\PackageToolkit\Support\Config;
+use Throwable;
 
 /**
  * The single code path that persists a tracking event. Both the synchronous and
@@ -71,9 +72,15 @@ final class RecordAdvertisementEvent
             $advertisement->increment($type->counterColumn());
         });
 
-        event($type === AdvertisementEventType::Impression
-            ? new ImpressionRecorded($event)
-            : new ClickRecorded($event));
+        // The row and the counter are committed: a failing listener is reported, never thrown,
+        // or the queued job's retry would record the impression (or click) twice.
+        try {
+            event($type === AdvertisementEventType::Impression
+                ? new ImpressionRecorded($event)
+                : new ClickRecorded($event));
+        } catch (Throwable $exception) {
+            report($exception);
+        }
 
         return $event;
     }
