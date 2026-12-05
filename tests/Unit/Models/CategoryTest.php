@@ -79,3 +79,11 @@ it('scopes advertisements by a generated category slug', function (): void {
     expect($category->slug)->toBe('real-estate')
         ->and(Advertisement::query()->inCategory('real-estate')->pluck('id')->all())->toBe([$ad->id]);
 });
+
+it('walks a cyclic category tree once instead of recursing forever', function (): void {
+    $first = Category::factory()->create();
+    $second = Category::factory()->create(['parent_id' => $first->id]);
+    Category::query()->whereKey($first->id)->update(['parent_id' => $second->id]);
+
+    expect($first->fresh()?->descendants()->pluck('id')->all())->toBe([$second->id]);
+});

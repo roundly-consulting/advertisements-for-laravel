@@ -80,7 +80,8 @@ class Category extends Model implements Sluggable
     }
 
     /**
-     * Every descendant category beneath this one (recursive).
+     * Every descendant category beneath this one, depth first. A cycle written past the model
+     * (two categories parenting each other) is walked once instead of recursing forever.
      *
      * @return EloquentCollection<int, Category>
      */
@@ -88,10 +89,20 @@ class Category extends Model implements Sluggable
     {
         /** @var EloquentCollection<int, Category> $descendants */
         $descendants = new EloquentCollection;
+        $seen = [(string) $this->getKey() => true];
+        $stack = array_reverse($this->children->all());
 
-        foreach ($this->children as $child) {
-            $descendants->push($child);
-            $descendants = $descendants->merge($child->descendants());
+        while ($stack !== []) {
+            $category = array_pop($stack);
+            $key = (string) $category->getKey();
+
+            if (isset($seen[$key])) {
+                continue;
+            }
+
+            $seen[$key] = true;
+            $descendants->push($category);
+            array_push($stack, ...array_reverse($category->children->all()));
         }
 
         return $descendants;
