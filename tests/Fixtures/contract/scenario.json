@@ -1,0 +1,1245 @@
+{
+    "enums": {
+        "statuses": {
+            "draft": "Draft",
+            "scheduled": "Scheduled",
+            "published": "Published",
+            "expired": "Expired",
+            "archived": "Archived"
+        },
+        "event_types": {
+            "impression": "Impression",
+            "click": "Click"
+        },
+        "counter_columns": [
+            "impressions_count",
+            "clicks_count"
+        ]
+    },
+    "errors": {
+        "draft": "Advertisement [{4}] is not live (draft).",
+        "scheduled": "Advertisement [{2}] is not live (scheduled).",
+        "archived": "Advertisement [{5}] is not live (archived).",
+        "not_in_placement_slug": "Advertisement [{1}] does not run in placement [top].",
+        "not_in_placement_model": "Advertisement [{1}] does not run in placement [top].",
+        "not_in_placement_id": "Advertisement [{1}] does not run in placement [999999].",
+        "unknown_placement": "Advertisement [{1}] does not run in placement [nowhere]."
+    },
+    "runs_in": {
+        "sale_sidebar_slug": true,
+        "sale_footer_id": true,
+        "sale_top": false,
+        "fruit_digits": true,
+        "fruit_unknown": false
+    },
+    "stats": {
+        "sale": {
+            "impressions": 4,
+            "clicks": 1,
+            "ctr": 0.25,
+            "impressions_by_country": {
+                "DE": 1,
+                "SK": 1
+            },
+            "clicks_by_country": {
+                "SK": 1
+            }
+        },
+        "fruit": {
+            "impressions": 1,
+            "clicks": 1,
+            "ctr": 1.0,
+            "impressions_by_country": {
+                "SK": 1
+            },
+            "clicks_by_country": {}
+        },
+        "later": {
+            "impressions": 0,
+            "clicks": 0,
+            "ctr": 0.0,
+            "impressions_by_country": {},
+            "clicks_by_country": {}
+        }
+    },
+    "events": [
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 1,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 2,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 3,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 4,
+            "status": "scheduled",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 5,
+            "status": "expired",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 6,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementPublished",
+            "advertisement": 1,
+            "status": "published",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementPublished",
+            "advertisement": 2,
+            "status": "scheduled",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementExpired",
+            "advertisement": 3,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementPublished",
+            "advertisement": 3,
+            "status": "published",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementArchived",
+            "advertisement": 5,
+            "status": "archived",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementExpired",
+            "advertisement": 5,
+            "status": "archived",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementUnpublished",
+            "advertisement": 4,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementUpdated",
+            "advertisement": 4,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementUpdated",
+            "advertisement": 1,
+            "status": "published",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementUpdated",
+            "advertisement": 1,
+            "status": "published",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementUpdated",
+            "advertisement": 6,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "ImpressionRecorded",
+            "event_row": 1,
+            "advertisement": 1,
+            "placement": 1,
+            "type": "impression",
+            "country_code": "SK"
+        },
+        {
+            "event": "ImpressionRecorded",
+            "event_row": 2,
+            "advertisement": 1,
+            "placement": 1,
+            "type": "impression",
+            "country_code": "DE"
+        },
+        {
+            "event": "ClickRecorded",
+            "event_row": 3,
+            "advertisement": 1,
+            "placement": 2,
+            "type": "click",
+            "country_code": "SK"
+        },
+        {
+            "event": "ImpressionRecorded",
+            "event_row": 4,
+            "advertisement": 1,
+            "placement": null,
+            "type": "impression",
+            "country_code": null
+        },
+        {
+            "event": "ImpressionRecorded",
+            "event_row": 5,
+            "advertisement": 1,
+            "placement": null,
+            "type": "impression",
+            "country_code": null
+        },
+        {
+            "event": "ClickRecorded",
+            "event_row": 6,
+            "advertisement": 3,
+            "placement": 4,
+            "type": "click",
+            "country_code": null
+        },
+        {
+            "event": "ImpressionRecorded",
+            "event_row": 7,
+            "advertisement": 3,
+            "placement": 4,
+            "type": "impression",
+            "country_code": "SK"
+        },
+        {
+            "event": "AdvertisementDeleted",
+            "advertisement": 6,
+            "status": "draft",
+            "trashed": true
+        },
+        {
+            "event": "AdvertisementCreated",
+            "advertisement": 7,
+            "status": "draft",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementPublished",
+            "advertisement": 7,
+            "status": "published",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementDeleted",
+            "advertisement": 1,
+            "status": "expired",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementDeleted",
+            "advertisement": 3,
+            "status": "expired",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementDeleted",
+            "advertisement": 4,
+            "status": "expired",
+            "trashed": false
+        },
+        {
+            "event": "AdvertisementDeleted",
+            "advertisement": 5,
+            "status": "archived",
+            "trashed": false
+        }
+    ],
+    "rows": {
+        "advertisements": [
+            {
+                "id": 1,
+                "author_type": "user",
+                "author_id": 1,
+                "name": {
+                    "en": "Summer Sale",
+                    "sk": "Letný výpredaj"
+                },
+                "slug": {
+                    "en": "summer-sale",
+                    "sk": "letny-vypredaj"
+                },
+                "category_id": 1,
+                "description": null,
+                "price": "1999",
+                "currency": "EUR",
+                "meta": {
+                    "source": "print"
+                },
+                "targeting": {
+                    "countries": [
+                        "sk"
+                    ],
+                    "exclude_countries": [],
+                    "center": null,
+                    "radius_km": null
+                },
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 4,
+                "clicks_count": 1,
+                "status": "published",
+                "published_at": "2026-01-02T03:05:05+00:00",
+                "expires_at": "2026-02-01T03:05:05+00:00",
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:07:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Summer Sale",
+                    "name_sk": "Letný výpredaj",
+                    "name_de": "Summer Sale",
+                    "description_de": null
+                }
+            },
+            {
+                "id": 2,
+                "author_type": null,
+                "author_id": null,
+                "name": {
+                    "en": "Summer Sale"
+                },
+                "slug": {
+                    "en": "summer-sale-2"
+                },
+                "category_id": 2,
+                "description": null,
+                "price": "500",
+                "currency": "USD",
+                "meta": null,
+                "targeting": {
+                    "countries": [],
+                    "exclude_countries": [
+                        "SK"
+                    ],
+                    "center": null,
+                    "radius_km": null
+                },
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 0,
+                "clicks_count": 0,
+                "status": "scheduled",
+                "published_at": "2026-01-02T05:05:05+00:00",
+                "expires_at": null,
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:07:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Summer Sale",
+                    "name_sk": "Summer Sale",
+                    "name_de": "Summer Sale",
+                    "description_de": null
+                }
+            },
+            {
+                "id": 3,
+                "author_type": null,
+                "author_id": null,
+                "name": {
+                    "sk": "Čerstvé ovocie"
+                },
+                "slug": {
+                    "sk": "cerstve-ovocie"
+                },
+                "category_id": 3,
+                "description": {
+                    "sk": "Zo záhrady"
+                },
+                "price": null,
+                "currency": null,
+                "meta": null,
+                "targeting": {
+                    "countries": [],
+                    "exclude_countries": [],
+                    "center": {
+                        "latitude": 48.1486,
+                        "longitude": 17.1077
+                    },
+                    "radius_km": 50
+                },
+                "target_latitude": 48.1486,
+                "target_longitude": 17.1077,
+                "impressions_count": 1,
+                "clicks_count": 1,
+                "status": "published",
+                "published_at": "2026-01-02T03:05:05+00:00",
+                "expires_at": "2026-01-07T03:05:05+00:00",
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:07:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Čerstvé ovocie",
+                    "name_sk": "Čerstvé ovocie",
+                    "name_de": "Čerstvé ovocie",
+                    "description_de": "Zo záhrady"
+                }
+            },
+            {
+                "id": 4,
+                "author_type": "user",
+                "author_id": 1,
+                "name": {
+                    "en": "Winter Tyres Sale"
+                },
+                "slug": {
+                    "en": "winter-tyres-sale"
+                },
+                "category_id": null,
+                "description": null,
+                "price": "9950",
+                "currency": "USD",
+                "meta": null,
+                "targeting": null,
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 0,
+                "clicks_count": 0,
+                "status": "draft",
+                "published_at": null,
+                "expires_at": "2026-01-12T03:04:05+00:00",
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:05:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Winter Tyres Sale",
+                    "name_sk": "Winter Tyres Sale",
+                    "name_de": "Winter Tyres Sale",
+                    "description_de": null
+                }
+            },
+            {
+                "id": 5,
+                "author_type": null,
+                "author_id": null,
+                "name": {
+                    "en": "Old Offer"
+                },
+                "slug": {
+                    "en": "old-offer"
+                },
+                "category_id": null,
+                "description": null,
+                "price": null,
+                "currency": null,
+                "meta": null,
+                "targeting": null,
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 0,
+                "clicks_count": 0,
+                "status": "archived",
+                "published_at": "2025-12-30T03:04:05+00:00",
+                "expires_at": "2026-01-02T03:05:05+00:00",
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:05:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Old Offer",
+                    "name_sk": "Old Offer",
+                    "name_de": "Old Offer",
+                    "description_de": null
+                }
+            },
+            {
+                "id": 6,
+                "author_type": null,
+                "author_id": null,
+                "name": {
+                    "en": "Mystery"
+                },
+                "slug": {
+                    "en": "mystery"
+                },
+                "category_id": 4,
+                "description": null,
+                "price": null,
+                "currency": null,
+                "meta": null,
+                "targeting": null,
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 0,
+                "clicks_count": 0,
+                "status": "draft",
+                "published_at": null,
+                "expires_at": null,
+                "created_at": "2026-01-02T03:04:05+00:00",
+                "updated_at": "2026-01-02T03:07:05+00:00",
+                "deleted_at": "2026-01-02T03:07:05+00:00",
+                "translated": {
+                    "name_en": "Mystery",
+                    "name_sk": "Mystery",
+                    "name_de": "Mystery",
+                    "description_de": null
+                }
+            },
+            {
+                "id": 7,
+                "author_type": null,
+                "author_id": null,
+                "name": {
+                    "en": "Mystery"
+                },
+                "slug": {
+                    "en": "mystery-2"
+                },
+                "category_id": null,
+                "description": null,
+                "price": "0",
+                "currency": "EUR",
+                "meta": null,
+                "targeting": null,
+                "target_latitude": null,
+                "target_longitude": null,
+                "impressions_count": 0,
+                "clicks_count": 0,
+                "status": "published",
+                "published_at": "2026-01-02T03:07:05+00:00",
+                "expires_at": null,
+                "created_at": "2026-01-02T03:07:05+00:00",
+                "updated_at": "2026-01-02T03:07:05+00:00",
+                "deleted_at": null,
+                "translated": {
+                    "name_en": "Mystery",
+                    "name_sk": "Mystery",
+                    "name_de": "Mystery",
+                    "description_de": null
+                }
+            }
+        ],
+        "categories": [
+            {
+                "id": 1,
+                "slug": "vehicles",
+                "name": {
+                    "en": "Vehicles",
+                    "sk": "Vozidlá"
+                },
+                "parent_id": null,
+                "descendants": [
+                    2,
+                    3
+                ]
+            },
+            {
+                "id": 2,
+                "slug": "cars",
+                "name": {
+                    "en": "Cars"
+                },
+                "parent_id": 1,
+                "descendants": [
+                    3
+                ]
+            },
+            {
+                "id": 3,
+                "slug": "suvs",
+                "name": {
+                    "en": "SUVs"
+                },
+                "parent_id": 2,
+                "descendants": []
+            },
+            {
+                "id": 4,
+                "slug": "boats",
+                "name": {
+                    "en": "Boats",
+                    "de": "Boote"
+                },
+                "parent_id": null,
+                "descendants": []
+            },
+            {
+                "id": 5,
+                "slug": "len-po-slovensky",
+                "name": {
+                    "sk": "Len po slovensky"
+                },
+                "parent_id": null,
+                "descendants": []
+            }
+        ],
+        "placements": [
+            {
+                "id": 1,
+                "slug": "sidebar",
+                "name": {
+                    "en": "Sidebar",
+                    "sk": "Bočný panel"
+                },
+                "width": 300,
+                "height": 250
+            },
+            {
+                "id": 2,
+                "slug": "footer-banner",
+                "name": {
+                    "en": "Footer Banner"
+                },
+                "width": 728,
+                "height": 90
+            },
+            {
+                "id": 3,
+                "slug": "top",
+                "name": {
+                    "en": "Top"
+                },
+                "width": null,
+                "height": null
+            },
+            {
+                "id": 4,
+                "slug": "12345",
+                "name": {
+                    "en": "Digits"
+                },
+                "width": null,
+                "height": null
+            }
+        ],
+        "advertisement_placement": [
+            {
+                "advertisement": 1,
+                "placement": 1,
+                "meta": null,
+                "created_at": "2026-01-02T03:06:05+00:00",
+                "updated_at": "2026-01-02T03:06:05+00:00"
+            },
+            {
+                "advertisement": 1,
+                "placement": 2,
+                "meta": null,
+                "created_at": "2026-01-02T03:06:05+00:00",
+                "updated_at": "2026-01-02T03:06:05+00:00"
+            },
+            {
+                "advertisement": 3,
+                "placement": 4,
+                "meta": null,
+                "created_at": "2026-01-02T03:06:05+00:00",
+                "updated_at": "2026-01-02T03:06:05+00:00"
+            },
+            {
+                "advertisement": 2,
+                "placement": 1,
+                "meta": null,
+                "created_at": "2026-01-02T03:06:05+00:00",
+                "updated_at": "2026-01-02T03:06:05+00:00"
+            }
+        ],
+        "advertisement_events": [
+            {
+                "id": 1,
+                "advertisement": 1,
+                "placement": 1,
+                "country_code": "SK",
+                "type": "impression",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": {
+                    "ip": "overridden",
+                    "user_agent": "Mozilla/5.0",
+                    "referrer": "https://example.com/a?b=c",
+                    "campaign": "summer",
+                    "region": "Bratislavský",
+                    "city": "Bratislava",
+                    "latitude": 48.1486,
+                    "longitude": 17.1077
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 2,
+                "advertisement": 1,
+                "placement": 1,
+                "country_code": "DE",
+                "type": "impression",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": {
+                    "ip": "5.6.7.8",
+                    "city": "Berlin",
+                    "latitude": 52.52,
+                    "longitude": 13.405
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 3,
+                "advertisement": 1,
+                "placement": 2,
+                "country_code": "SK",
+                "type": "click",
+                "occurred_at": "2026-01-02T03:06:05+00:00",
+                "meta": {
+                    "ip": "1.2.3.4",
+                    "region": "Bratislavský",
+                    "city": "Bratislava",
+                    "latitude": 48.1486,
+                    "longitude": 17.1077
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 4,
+                "advertisement": 1,
+                "placement": null,
+                "country_code": null,
+                "type": "impression",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": {
+                    "ip": "7.7.7.7"
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 5,
+                "advertisement": 1,
+                "placement": null,
+                "country_code": null,
+                "type": "impression",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": {
+                    "ip": "9.9.9.9",
+                    "referrer": ""
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 6,
+                "advertisement": 3,
+                "placement": 4,
+                "country_code": null,
+                "type": "click",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": [],
+                "created_at": "2026-01-02T03:07:05+00:00"
+            },
+            {
+                "id": 7,
+                "advertisement": 3,
+                "placement": 4,
+                "country_code": "SK",
+                "type": "impression",
+                "occurred_at": "2026-01-02T03:07:05+00:00",
+                "meta": {
+                    "ip": "1.2.3.4",
+                    "region": "Bratislavský",
+                    "city": "Bratislava",
+                    "latitude": 48.1486,
+                    "longitude": 17.1077
+                },
+                "created_at": "2026-01-02T03:07:05+00:00"
+            }
+        ]
+    },
+    "at": {
+        "start": {
+            "scopes": {
+                "query": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    7
+                ],
+                "published": [
+                    1,
+                    3,
+                    7
+                ],
+                "active": [
+                    1,
+                    3,
+                    7
+                ],
+                "scheduled": [
+                    2
+                ],
+                "expired": [],
+                "draft": [
+                    4
+                ],
+                "archived": [
+                    5
+                ],
+                "in_sidebar": [
+                    1
+                ],
+                "in_digits": [
+                    3
+                ],
+                "for_placement_footer_id": [
+                    1
+                ],
+                "for_placement_unknown": [],
+                "in_category_vehicles": [
+                    1
+                ],
+                "in_category_vehicles_tree": [
+                    1,
+                    2,
+                    3
+                ],
+                "in_category_cars_tree_by_id": [
+                    2,
+                    3
+                ],
+                "in_category_unknown": [],
+                "for_author": [
+                    1,
+                    4
+                ],
+                "trashed": [
+                    6
+                ]
+            },
+            "statuses": {
+                "1": {
+                    "status": "published",
+                    "active": true
+                },
+                "2": {
+                    "status": "scheduled",
+                    "active": false
+                },
+                "3": {
+                    "status": "published",
+                    "active": true
+                },
+                "4": {
+                    "status": "draft",
+                    "active": false
+                },
+                "5": {
+                    "status": "archived",
+                    "active": false
+                },
+                "6": {
+                    "status": "draft",
+                    "active": false
+                },
+                "7": {
+                    "status": "published",
+                    "active": true
+                }
+            }
+        },
+        "plus_3_hours": {
+            "scopes": {
+                "query": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    7
+                ],
+                "published": [
+                    1,
+                    2,
+                    3,
+                    7
+                ],
+                "active": [
+                    1,
+                    2,
+                    3,
+                    7
+                ],
+                "scheduled": [],
+                "expired": [],
+                "draft": [
+                    4
+                ],
+                "archived": [
+                    5
+                ],
+                "in_sidebar": [
+                    1,
+                    2
+                ],
+                "in_digits": [
+                    3
+                ],
+                "for_placement_footer_id": [
+                    1
+                ],
+                "for_placement_unknown": [],
+                "in_category_vehicles": [
+                    1
+                ],
+                "in_category_vehicles_tree": [
+                    1,
+                    2,
+                    3
+                ],
+                "in_category_cars_tree_by_id": [
+                    2,
+                    3
+                ],
+                "in_category_unknown": [],
+                "for_author": [
+                    1,
+                    4
+                ],
+                "trashed": [
+                    6
+                ]
+            },
+            "statuses": {
+                "1": {
+                    "status": "published",
+                    "active": true
+                },
+                "2": {
+                    "status": "published",
+                    "active": true
+                },
+                "3": {
+                    "status": "published",
+                    "active": true
+                },
+                "4": {
+                    "status": "draft",
+                    "active": false
+                },
+                "5": {
+                    "status": "archived",
+                    "active": false
+                },
+                "6": {
+                    "status": "draft",
+                    "active": false
+                },
+                "7": {
+                    "status": "published",
+                    "active": true
+                }
+            }
+        },
+        "plus_6_days": {
+            "scopes": {
+                "query": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    7
+                ],
+                "published": [
+                    1,
+                    2,
+                    3,
+                    7
+                ],
+                "active": [
+                    1,
+                    2,
+                    7
+                ],
+                "scheduled": [],
+                "expired": [
+                    3
+                ],
+                "draft": [
+                    4
+                ],
+                "archived": [
+                    5
+                ],
+                "in_sidebar": [
+                    1,
+                    2
+                ],
+                "in_digits": [],
+                "for_placement_footer_id": [
+                    1
+                ],
+                "for_placement_unknown": [],
+                "in_category_vehicles": [
+                    1
+                ],
+                "in_category_vehicles_tree": [
+                    1,
+                    2,
+                    3
+                ],
+                "in_category_cars_tree_by_id": [
+                    2,
+                    3
+                ],
+                "in_category_unknown": [],
+                "for_author": [
+                    1,
+                    4
+                ],
+                "trashed": [
+                    6
+                ]
+            },
+            "statuses": {
+                "1": {
+                    "status": "published",
+                    "active": true
+                },
+                "2": {
+                    "status": "published",
+                    "active": true
+                },
+                "3": {
+                    "status": "expired",
+                    "active": false
+                },
+                "4": {
+                    "status": "draft",
+                    "active": false
+                },
+                "5": {
+                    "status": "archived",
+                    "active": false
+                },
+                "6": {
+                    "status": "draft",
+                    "active": false
+                },
+                "7": {
+                    "status": "published",
+                    "active": true
+                }
+            }
+        }
+    },
+    "targeted": {
+        "untargeted_only/untargeted": {
+            "code_sk": [
+                1,
+                4,
+                5,
+                7
+            ],
+            "code_de": [
+                2,
+                4,
+                5,
+                7
+            ],
+            "code_blank": [
+                4,
+                5,
+                7
+            ],
+            "coords_bratislava": [
+                3,
+                4,
+                5,
+                7
+            ],
+            "location_sk": [
+                1,
+                3,
+                4,
+                5,
+                7
+            ],
+            "location_at_no_coords": [
+                2,
+                4,
+                5,
+                7
+            ],
+            "location_unplaced": [
+                4,
+                5,
+                7
+            ],
+            "null": [
+                4,
+                5,
+                7
+            ]
+        },
+        "untargeted_only/targeted_only": {
+            "code_sk": [
+                1
+            ],
+            "code_de": [
+                2
+            ],
+            "code_blank": [
+                4,
+                5,
+                7
+            ],
+            "coords_bratislava": [
+                3
+            ],
+            "location_sk": [
+                1,
+                3
+            ],
+            "location_at_no_coords": [
+                2
+            ],
+            "location_unplaced": [
+                4,
+                5,
+                7
+            ],
+            "null": [
+                4,
+                5,
+                7
+            ]
+        },
+        "all/untargeted": {
+            "code_sk": [
+                1,
+                3,
+                4,
+                5,
+                7
+            ],
+            "code_de": [
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "code_blank": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "coords_bratislava": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "location_sk": [
+                1,
+                3,
+                4,
+                5,
+                7
+            ],
+            "location_at_no_coords": [
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "location_unplaced": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "null": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ]
+        },
+        "all/targeted_only": {
+            "code_sk": [
+                1,
+                3
+            ],
+            "code_de": [
+                2,
+                3
+            ],
+            "code_blank": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "coords_bratislava": [
+                1,
+                2,
+                3
+            ],
+            "location_sk": [
+                1,
+                3
+            ],
+            "location_at_no_coords": [
+                2,
+                3
+            ],
+            "location_unplaced": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "null": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7
+            ]
+        },
+        "in_sidebar_sk": [
+            1
+        ],
+        "in_sidebar_de": []
+    },
+    "after_prune": {
+        "advertisements": [
+            2,
+            6,
+            7
+        ],
+        "advertisement_placement": [
+            [
+                2,
+                1
+            ]
+        ],
+        "advertisement_events": []
+    }
+}

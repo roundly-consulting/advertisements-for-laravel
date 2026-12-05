@@ -1,0 +1,30 @@
+{
+    "html": {
+        "sized": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "sized_by_slug": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "width_only": "<div class=\"advertisement-text-ad\" style=\"width:728px;\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "no_dimensions": "<div class=\"advertisement-text-ad\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "digit_slug": "<div class=\"advertisement-text-ad\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "unknown_placement": "<div class=\"advertisement-text-ad\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "id_placement": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{2}\">\n    <span class=\"advertisement-text-ad__name\">Free ad</span>\n        </div>",
+        "free_blank_description": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{2}\">\n    <span class=\"advertisement-text-ad__name\">Free ad</span>\n        </div>",
+        "negative_usd": "<div class=\"advertisement-text-ad\" data-advertisement=\"{3}\">\n    <span class=\"advertisement-text-ad__name\">Dollar ad</span>\n                <span class=\"advertisement-text-ad__price\">-$19.99</span>\n    </div>",
+        "attributes": "<div class=\"advertisement-text-ad ad\" style=\"width:300px;height:250px; border:0;\" data-advertisement=\"{1}\" id=\"slot-1\" data-note=\"&quot;&gt;&lt;script&gt;\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "attributes_override": "<div class=\"advertisement-text-ad\" data-advertisement=\"x\" title=\"Tom &amp; Jerry&#039;s\">\n    <span class=\"advertisement-text-ad__name\">Buy &lt;widgets&gt; &amp; more</span>\n            <span class=\"advertisement-text-ad__description\">The &quot;best&quot; widgets</span>\n                <span class=\"advertisement-text-ad__price\">€1,234.50</span>\n    </div>",
+        "slovak": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{1}\">\n    <span class=\"advertisement-text-ad__name\">Kúpte widgety</span>\n            <span class=\"advertisement-text-ad__description\">Najlepšie</span>\n                <span class=\"advertisement-text-ad__price\">1 234,50 €</span>\n    </div>",
+        "slovak_usd": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{3}\">\n    <span class=\"advertisement-text-ad__name\">Dollar ad</span>\n                <span class=\"advertisement-text-ad__price\">-19,99 USD</span>\n    </div>",
+        "german_falls_back": "<div class=\"advertisement-text-ad\" style=\"width:300px;height:250px;\" data-advertisement=\"{2}\">\n    <span class=\"advertisement-text-ad__name\">Free ad</span>\n        </div>"
+    },
+    "buckets": {
+        "model": "creative:sidebar",
+        "id": "creative:leaderboard",
+        "slug": "creative:leaderboard",
+        "unknown_slug": "creative:nowhere",
+        "digit_slug": "creative:12345",
+        "digit_id": "creative:leaderboard",
+        "unknown_digits": "creative:999999",
+        "unknown_id": "creative:",
+        "fallback": "creative",
+        "display_variant": "display"
+    }
+}

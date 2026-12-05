@@ -1,0 +1,405 @@
+{
+    "parsed": {
+        "empty": {
+            "input": [],
+            "array": {
+                "countries": [],
+                "exclude_countries": [],
+                "center": null,
+                "radius_km": null
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[],\"center\":null,\"radius_km\":null}",
+            "empty": true
+        },
+        "countries": {
+            "input": {
+                "countries": [
+                    "sk",
+                    "SK",
+                    "",
+                    5,
+                    "cz",
+                    "Cz"
+                ],
+                "exclude_countries": "de"
+            },
+            "array": {
+                "countries": [
+                    "SK",
+                    "CZ"
+                ],
+                "exclude_countries": [],
+                "center": null,
+                "radius_km": null
+            },
+            "json": "{\"countries\":[\"SK\",\"CZ\"],\"exclude_countries\":[],\"center\":null,\"radius_km\":null}",
+            "empty": false
+        },
+        "exclude_and_radius": {
+            "input": {
+                "exclude_countries": [
+                    "de",
+                    "AT"
+                ],
+                "center": {
+                    "latitude": "48.1486",
+                    "longitude": 17.1077
+                },
+                "radius_km": "50"
+            },
+            "array": {
+                "countries": [],
+                "exclude_countries": [
+                    "DE",
+                    "AT"
+                ],
+                "center": {
+                    "latitude": 48.1486,
+                    "longitude": 17.1077
+                },
+                "radius_km": 50.0
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[\"DE\",\"AT\"],\"center\":{\"latitude\":48.1486,\"longitude\":17.1077},\"radius_km\":50}",
+            "empty": false
+        },
+        "bad_center": {
+            "input": {
+                "center": {
+                    "latitude": "north",
+                    "longitude": 1
+                },
+                "radius_km": 10
+            },
+            "array": {
+                "countries": [],
+                "exclude_countries": [],
+                "center": null,
+                "radius_km": 10.0
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[],\"center\":null,\"radius_km\":10}",
+            "empty": true
+        },
+        "center_without_radius": {
+            "input": {
+                "center": {
+                    "latitude": 48,
+                    "longitude": 17
+                }
+            },
+            "array": {
+                "countries": [],
+                "exclude_countries": [],
+                "center": {
+                    "latitude": 48.0,
+                    "longitude": 17.0
+                },
+                "radius_km": null
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[],\"center\":{\"latitude\":48,\"longitude\":17},\"radius_km\":null}",
+            "empty": true
+        },
+        "radius_without_center": {
+            "input": {
+                "radius_km": 25.5
+            },
+            "array": {
+                "countries": [],
+                "exclude_countries": [],
+                "center": null,
+                "radius_km": 25.5
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[],\"center\":null,\"radius_km\":25.5}",
+            "empty": true
+        },
+        "junk_radius": {
+            "input": {
+                "countries": [
+                    "us"
+                ],
+                "center": {
+                    "latitude": 40.7128,
+                    "longitude": -74.006
+                },
+                "radius_km": "far"
+            },
+            "array": {
+                "countries": [
+                    "US"
+                ],
+                "exclude_countries": [],
+                "center": {
+                    "latitude": 40.7128,
+                    "longitude": -74.006
+                },
+                "radius_km": null
+            },
+            "json": "{\"countries\":[\"US\"],\"exclude_countries\":[],\"center\":{\"latitude\":40.7128,\"longitude\":-74.006},\"radius_km\":null}",
+            "empty": false
+        },
+        "numeric_strings": {
+            "input": {
+                "center": {
+                    "latitude": " 52.52",
+                    "longitude": "13.405 "
+                },
+                "radius_km": "1e2"
+            },
+            "array": {
+                "countries": [],
+                "exclude_countries": [],
+                "center": {
+                    "latitude": 52.52,
+                    "longitude": 13.405
+                },
+                "radius_km": 100.0
+            },
+            "json": "{\"countries\":[],\"exclude_countries\":[],\"center\":{\"latitude\":52.52,\"longitude\":13.405},\"radius_km\":100}",
+            "empty": false
+        }
+    },
+    "matches": {
+        "global": {
+            "code_sk": {
+                "strict": true,
+                "lenient": true
+            },
+            "code_lower_cz": {
+                "strict": true,
+                "lenient": true
+            },
+            "code_blank": {
+                "strict": true,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_sk_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_at_no_coords": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_no_country": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_unplaced": {
+                "strict": true,
+                "lenient": true
+            }
+        },
+        "sk_only": {
+            "code_sk": {
+                "strict": true,
+                "lenient": true
+            },
+            "code_lower_cz": {
+                "strict": false,
+                "lenient": false
+            },
+            "code_blank": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_sk_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_at_no_coords": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_no_country": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_unplaced": {
+                "strict": false,
+                "lenient": true
+            }
+        },
+        "not_sk": {
+            "code_sk": {
+                "strict": false,
+                "lenient": false
+            },
+            "code_lower_cz": {
+                "strict": true,
+                "lenient": true
+            },
+            "code_blank": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_sk_bratislava": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_at_no_coords": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_no_country": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_unplaced": {
+                "strict": false,
+                "lenient": true
+            }
+        },
+        "sk_or_cz_not_cz": {
+            "code_sk": {
+                "strict": true,
+                "lenient": true
+            },
+            "code_lower_cz": {
+                "strict": false,
+                "lenient": false
+            },
+            "code_blank": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_sk_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_at_no_coords": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_no_country": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_unplaced": {
+                "strict": false,
+                "lenient": true
+            }
+        },
+        "near_bratislava": {
+            "code_sk": {
+                "strict": false,
+                "lenient": true
+            },
+            "code_lower_cz": {
+                "strict": false,
+                "lenient": true
+            },
+            "code_blank": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_sk_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_at_no_coords": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_no_country": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_unplaced": {
+                "strict": false,
+                "lenient": true
+            }
+        },
+        "sk_near_vienna": {
+            "code_sk": {
+                "strict": false,
+                "lenient": true
+            },
+            "code_lower_cz": {
+                "strict": false,
+                "lenient": false
+            },
+            "code_blank": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_bratislava": {
+                "strict": false,
+                "lenient": true
+            },
+            "coords_berlin": {
+                "strict": false,
+                "lenient": false
+            },
+            "location_sk_bratislava": {
+                "strict": true,
+                "lenient": true
+            },
+            "location_at_no_coords": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_no_country": {
+                "strict": false,
+                "lenient": true
+            },
+            "location_unplaced": {
+                "strict": false,
+                "lenient": true
+            }
+        }
+    },
+    "can_place": {
+        "null": false,
+        "code_sk": true,
+        "code_lower_cz": true,
+        "code_blank": false,
+        "coords_bratislava": true,
+        "coords_berlin": true,
+        "location_sk_bratislava": true,
+        "location_at_no_coords": true,
+        "location_no_country": true,
+        "location_unplaced": false
+    },
+    "distances": {
+        "bratislava_vienna_km": 54.817807
+    }
+}
