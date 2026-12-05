@@ -8,6 +8,7 @@ All notable changes to `advertisements-for-laravel` are documented in this file.
 
 ### Fixed
 
+- A digit-only placement or category reference is taken as an id only in its canonical form: `"05"` no longer resolves row 5.
 - A failing `ImpressionRecorded` / `ClickRecorded` listener is reported instead of failing a record that is already stored, so a queued retry no longer records it twice.
 - `Category::descendants()` walks a cyclic tree once instead of recursing until memory runs out.
 

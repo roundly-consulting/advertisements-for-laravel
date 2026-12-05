@@ -39,6 +39,14 @@ it('resolves a numeric string as an id, as form and route input arrives', functi
         ->and($resolver->resolveKey('999999'))->toBeNull();
 });
 
+it('takes a numeric string as an id only in its canonical form', function (): void {
+    $placement = Placement::factory()->create(['slug' => 'sidebar']);
+    $resolver = app(PlacementResolver::class);
+
+    expect($resolver->resolveKey('0'.$placement->id))->toBeNull()
+        ->and($resolver->resolveKey('00'.$placement->id))->toBeNull();
+});
+
 it('prefers a placement whose slug is the numeric string over the id', function (): void {
     $byId = Placement::factory()->create(['slug' => 'sidebar']);
     $bySlug = Placement::factory()->create(['slug' => (string) $byId->id]);

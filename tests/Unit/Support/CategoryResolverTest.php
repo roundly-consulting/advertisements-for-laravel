@@ -21,6 +21,12 @@ it('resolves a model, id, slug and numeric string to a key', function (): void {
         ->and($resolver->resolveKey(null))->toBeNull();
 });
 
+it('takes a numeric string as an id only in its canonical form', function (): void {
+    $category = Category::factory()->create(['slug' => 'bikes']);
+
+    expect(app(CategoryResolver::class)->resolveKey('0'.$category->id))->toBeNull();
+});
+
 it('prefers a category whose slug is the numeric string over the id', function (): void {
     $byId = Category::factory()->create(['slug' => 'bikes']);
     $bySlug = Category::factory()->create(['slug' => (string) $byId->id]);
