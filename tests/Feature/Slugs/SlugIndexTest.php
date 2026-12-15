@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use RoundlyConsulting\Advertisements\Models\Advertisement;
+use RoundlyConsulting\Advertisements\Models\Category;
 use RoundlyConsulting\Advertisements\Models\Placement;
 use RoundlyConsulting\Testing\Database\DriverMatrix;
 
@@ -74,4 +75,19 @@ it('still generates slugs for rows the model writes after a raw insert took the 
     $ad = Advertisement::factory()->create(['name' => 'Taken']);
 
     expect($ad->getTranslation('slug', 'en'))->toBe('taken-2');
+});
+
+it('keeps trashed category and placement slugs reserved when sluggable frees trashed slugs', function (): void {
+    config()->set('sluggable.defaults.include_trashed', false);
+
+    $shoes = Category::query()->create(['name' => ['en' => 'Shoes']]);
+    $shoes->delete();
+    $again = Category::query()->create(['name' => ['en' => 'Shoes']]);
+
+    $top = Placement::query()->create(['name' => ['en' => 'Top']]);
+    $top->delete();
+    $next = Placement::query()->create(['name' => ['en' => 'Top']]);
+
+    expect($again->slug)->not->toBe($shoes->slug)
+        ->and($next->slug)->not->toBe($top->slug);
 });

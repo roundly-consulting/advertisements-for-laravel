@@ -8,6 +8,7 @@ All notable changes to `advertisements-for-laravel` are documented in this file.
 
 ### Fixed
 
+- Category and placement slugs stay reserved by trashed rows (their unique index covers them) when a host sets `sluggable.defaults.include_trashed` to `false`.
 - Attaching or syncing placements is all or nothing: an id that names no placement no longer leaves the rows before it (or a sync's detach) behind.
 - A digit-only placement or category reference is taken as an id only in its canonical form: `"05"` no longer resolves row 5.
 - A failing `ImpressionRecorded` / `ClickRecorded` listener is reported instead of failing a record that is already stored, so a queued retry no longer records it twice.

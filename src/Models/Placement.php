@@ -92,6 +92,8 @@ class Placement extends Model implements Sluggable
                 ->storage(SlugStorage::String)
                 ->immutable()
                 ->manual(ManualSlugPolicy::Strict)
+                // The unique index covers trashed rows, whatever sluggable's default says.
+                ->includeTrashed()
                 ->routeKey(),
         );
     }
