@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\QueryException;
 use RoundlyConsulting\Advertisements\AdvertisementHandle;
 use RoundlyConsulting\Advertisements\AdvertisementPlacements;
 use RoundlyConsulting\Advertisements\Facades\Advertisements;
@@ -69,4 +70,17 @@ it('tells whether an ad runs in a placement', function (): void {
         ->and(Advertisements::for($ad)->runsIn($sidebar->id))->toBeTrue()
         ->and(Advertisements::for($ad)->runsIn($header))->toBeFalse()
         ->and(Advertisements::for($ad)->runsIn('nowhere'))->toBeFalse();
+});
+
+it('changes no placement when an attach or a sync fails part way', function (): void {
+    $ad = Advertisement::factory()->create();
+    $a = Placement::factory()->create();
+    $b = Placement::factory()->create();
+    Advertisements::for($ad)->placements()->attach([$a]);
+
+    expect(fn () => Advertisements::for($ad)->placements()->sync([$b, 999_999]))->toThrow(QueryException::class)
+        ->and($ad->placements()->pluck('placements.id')->all())->toBe([$a->id]);
+
+    expect(fn () => Advertisements::for($ad)->placements()->attach([$b, 999_999]))->toThrow(QueryException::class)
+        ->and($ad->placements()->pluck('placements.id')->all())->toBe([$a->id]);
 });

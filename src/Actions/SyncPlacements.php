@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RoundlyConsulting\Advertisements\Actions;
 
+use Illuminate\Support\Facades\DB;
 use RoundlyConsulting\Advertisements\Models\Advertisement;
 use RoundlyConsulting\Advertisements\Models\Placement;
 use RoundlyConsulting\Advertisements\Support\PlacementResolver;
@@ -19,9 +20,11 @@ final class SyncPlacements
      */
     public function execute(Advertisement $advertisement, iterable $placements): Advertisement
     {
-        $advertisement->placements()->sync(
-            $this->resolver->resolveKeys($placements),
-        );
+        $keys = $this->resolver->resolveKeys($placements);
+
+        // One transaction: Eloquent inserts the join rows one by one, so a failing id would
+        // otherwise leave the rows before it (and, for a sync, the detach) behind.
+        DB::transaction(fn () => $advertisement->placements()->sync($keys));
 
         return $advertisement->load('placements');
     }
