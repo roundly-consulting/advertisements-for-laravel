@@ -6,6 +6,8 @@ All notable changes to `advertisements-for-laravel` are documented in this file.
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-16
+
 ### Fixed
 
 - Category and placement slugs stay reserved by trashed rows (their unique index covers them) when a host sets `sluggable.defaults.include_trashed` to `false`.
